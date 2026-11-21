@@ -172,6 +172,17 @@ const uint8_t number_one[8] = {
   0b01111110
 };
 
+const uint8_t number_two[8] = {
+  0b01111110,
+  0b01111110,
+  0b00000110,
+  0b01111110,
+  0b01111110,
+  0b01100000,
+  0b01111110,
+  0b01111110
+};
+
 // Example bitmap: Heart pattern
 const uint8_t heart_pattern[8] = {
     0b00000000,
@@ -222,7 +233,7 @@ const uint8_t heart_pattern[8] = {
                 if ((HAL_GetTick() - debounce_start_tick) >= 50) {
                     // Confirmed valid press! Execute your action.
                     BSP_LED_Toggle(LED_GREEN);
-                    MAX7219_DisplayBuffer(number_one);
+                    MAX7219_DisplayBuffer(number_two);
                     
                     // Move to state where we wait for the user to let go
                     button_state = BUTTON_STATE_WAIT_RELEASE;
