@@ -161,6 +161,18 @@ const uint8_t smile_pattern[8] = {
     0b00111100
 };
 
+const uint8_t number_zero[8] = {
+  0b01111110,
+  0b01111110,
+  0b01100110,
+  0b01100110,
+  0b01100110,
+  0b01100110,
+  0b01111110,
+  0b01111110,
+};
+
+
 const uint8_t number_one[8] = {
   0b00011000,
   0b00111000,
@@ -183,6 +195,17 @@ const uint8_t number_two[8] = {
   0b01111110
 };
 
+const uint8_t number_three[8] = {
+  0b01111110,
+  0b01111110,
+  0b00000110,
+  0b01111110,
+  0b01111110,
+  0b00000110,
+  0b01111110,
+  0b01111110
+};
+
 // Example bitmap: Heart pattern
 const uint8_t heart_pattern[8] = {
     0b00000000,
@@ -195,8 +218,16 @@ const uint8_t heart_pattern[8] = {
     0b00000000
 };
 
+const uint8_t* number_patterns[10] = {
+  number_zero,
+  number_one,
+  number_two,
+  number_three
+};
+
   static ButtonState_t button_state = BUTTON_STATE_IDLE;
   static uint32_t debounce_start_tick = 0;
+  int click_count = 0;
 
   /* USER CODE END 2 */
 
@@ -233,7 +264,8 @@ const uint8_t heart_pattern[8] = {
                 if ((HAL_GetTick() - debounce_start_tick) >= 50) {
                     // Confirmed valid press! Execute your action.
                     BSP_LED_Toggle(LED_GREEN);
-                    MAX7219_DisplayBuffer(number_two);
+                    // MAX7219_DisplayBuffer(number_two);
+                    click_count = click_count + 1;
                     
                     // Move to state where we wait for the user to let go
                     button_state = BUTTON_STATE_WAIT_RELEASE;
@@ -251,6 +283,9 @@ const uint8_t heart_pattern[8] = {
             }
             break;
     }
+
+    MAX7219_DisplayBuffer(number_patterns[click_count]);
+
 
     /* USER CODE END WHILE */
 
