@@ -9,3 +9,7 @@ For my own notes, the following steps were used after generating the project in 
 3) CTRL + SHIFT + P; CMake: Select Configure Preset > debug
 4) CTRL + SHIFT + P; CMake: Build (or just CTRL + SHIFT + B)
 5) Open debug window (CTRL + SHIFT + D) or F5 to Run and Debug
+
+## ST Link debug note
+At one point, the board wasn't showing up in the devices list.
+I uninstalled and reinstalled the STM32CubeIDE for Visual Studio Code plugin and it fixed it.
