@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "stm32l4xx_hal.h"
 #include "stm32l4xx_hal_gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -278,6 +279,9 @@ const uint8_t* number_patterns[10] = {
 
         case BUTTON_STATE_WAIT_RELEASE:
             // Wait until the button is released (GPIO_PIN_SET)
+            if (HAL_GetTick() - debounce_start_tick >= 3000) {
+              click_count = 0;
+            }
             if (HAL_GPIO_ReadPin(push_button_GPIO_Port, push_button_Pin) == GPIO_PIN_SET) {
                 button_state = BUTTON_STATE_IDLE;
             }
