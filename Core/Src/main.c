@@ -150,81 +150,128 @@ int main(void)
 
   MAX7219_Init();
 
-  // Example bitmap: Smile pattern
-const uint8_t smile_pattern[8] = {
-    0b00111100,
-    0b01000010,
-    0b10100101,
-    0b10000001,
-    0b10100101,
-    0b10011001,
-    0b01000010,
-    0b00111100
-};
-
-const uint8_t number_zero[8] = {
-  0b01111110,
-  0b01111110,
-  0b01100110,
-  0b01100110,
-  0b01100110,
-  0b01100110,
-  0b01111110,
-  0b01111110,
-};
-
-
-const uint8_t number_one[8] = {
-  0b00011000,
-  0b00111000,
-  0b01111000,
-  0b00011000,
-  0b00011000,
-  0b00011000,
-  0b01111110,
-  0b01111110
-};
-
-const uint8_t number_two[8] = {
-  0b01111110,
-  0b01111110,
-  0b00000110,
-  0b01111110,
-  0b01111110,
-  0b01100000,
-  0b01111110,
-  0b01111110
-};
-
-const uint8_t number_three[8] = {
-  0b01111110,
-  0b01111110,
-  0b00000110,
-  0b01111110,
-  0b01111110,
-  0b00000110,
-  0b01111110,
-  0b01111110
-};
-
-// Example bitmap: Heart pattern
-const uint8_t heart_pattern[8] = {
-    0b00000000,
-    0b01100110,
-    0b11111111,
-    0b11111111,
+  const uint8_t number_zero[8] = {
     0b01111110,
-    0b00111100,
-    0b00011000,
-    0b00000000
-};
+    0b01111110,
+    0b01100110,
+    0b01100110,
+    0b01100110,
+    0b01100110,
+    0b01111110,
+    0b01111110,
+  };
 
-const uint8_t* number_patterns[10] = {
-  number_zero,
-  number_one,
-  number_two,
-  number_three
-};
+  const uint8_t number_one[8] = {
+    0b00011000,
+    0b00111000,
+    0b01111000,
+    0b00011000,
+    0b00011000,
+    0b00011000,
+    0b01111110,
+    0b01111110
+  };
+
+  const uint8_t number_two[8] = {
+    0b01111110,
+    0b01111110,
+    0b00000110,
+    0b01111110,
+    0b01111110,
+    0b01100000,
+    0b01111110,
+    0b01111110
+  };
+
+  const uint8_t number_three[8] = {
+    0b01111110,
+    0b01111110,
+    0b00000110,
+    0b01111110,
+    0b01111110,
+    0b00000110,
+    0b01111110,
+    0b01111110
+  };
+
+  const uint8_t number_four[8] = {
+    0b01100110,
+    0b01100110,
+    0b01100110,
+    0b01111110,
+    0b01111110,
+    0b00000110,
+    0b00000110,
+    0b00000110
+  };
+
+  const uint8_t number_five[8] = {
+    0b01111110,
+    0b01111110,
+    0b01100000,
+    0b01111110,
+    0b01111110,
+    0b00000110,
+    0b01111110,
+    0b01111110
+  };
+
+  const uint8_t number_six[8] = {
+    0b01111110,
+    0b01111110,
+    0b01100000,
+    0b01111110,
+    0b01111110,
+    0b01100110,
+    0b01111110,
+    0b01111110
+  };
+
+  const uint8_t number_seven[8] = {
+    0b01111110,
+    0b01111110,
+    0b00000110,
+    0b00001100,
+    0b00011000,
+    0b00011000,
+    0b00011000,
+    0b00011000,
+  };
+
+  const uint8_t number_eight[8] = {
+    0b01111110,
+    0b01111110,
+    0b01100110,
+    0b01111110,
+    0b01111110,
+    0b01100110,
+    0b01111110,
+    0b01111110,
+  };
+
+  const uint8_t number_nine[8] = {
+    0b01111110,
+    0b01111110,
+    0b01100110,
+    0b01111110,
+    0b01111110,
+    0b00000110,
+    0b00000110,
+    0b00000110,
+  };
+
+  const uint8_t* number_patterns[10] = {
+    number_zero,
+    number_one,
+    number_two,
+    number_three,
+    number_four,
+    number_five,
+    number_six,
+    number_seven,
+    number_eight,
+    number_nine
+  };
 
   static ButtonState_t button_state = BUTTON_STATE_IDLE;
   static uint32_t debounce_start_tick = 0;
