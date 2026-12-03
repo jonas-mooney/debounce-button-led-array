@@ -80,18 +80,18 @@ static void MX_SPI1_Init(void);
 /* USER CODE BEGIN 0 */
 
 /* Send a 16-bit address/data pair over SPI */
-void MAX7219_Write(uint8_t address, uint8_t data) {
-    uint8_t packet[2] = {address, data};
+// void MAX7219_Write(uint8_t address, uint8_t data) {
+//     uint8_t packet[2] = {address, data};
     
-    // Pull CS low to begin frame
-    HAL_GPIO_WritePin(MAX7219_CS_GPIO_Port, MAX7219_CS_Pin, GPIO_PIN_RESET);
+//     // Pull CS low to begin frame
+//     HAL_GPIO_WritePin(MAX7219_CS_GPIO_Port, MAX7219_CS_Pin, GPIO_PIN_RESET);
     
-    // Transmit 2 bytes over SPI1
-    HAL_SPI_Transmit(&hspi1, packet, 2, HAL_MAX_DELAY);
+//     // Transmit 2 bytes over SPI1
+//     HAL_SPI_Transmit(&hspi1, packet, 2, HAL_MAX_DELAY);
     
-    // Pull CS high to latch data into MAX7219
-    HAL_GPIO_WritePin(MAX7219_CS_GPIO_Port, MAX7219_CS_Pin, GPIO_PIN_SET);
-}
+//     // Pull CS high to latch data into MAX7219
+//     HAL_GPIO_WritePin(MAX7219_CS_GPIO_Port, MAX7219_CS_Pin, GPIO_PIN_SET);
+// }
 
 /* Initialize MAX7219 configuration registers */
 void MAX7219_Init(void) {
@@ -102,7 +102,8 @@ void MAX7219_Init(void) {
     MAX7219_Write(MAX7219_REG_SHUTDOWN,    0x01); // Wake up display (normal operation)
     
     // Clear matrix display memory
-    for (uint8_t row = 1; row <= 8; row++) {
+    uint8_t row;
+    for (row = 1; row <= 8; row++) {
         MAX7219_Write(row, 0x00);
     }
 }

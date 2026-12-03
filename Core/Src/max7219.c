@@ -11,6 +11,6 @@ void MAX7219_Write(uint8_t address, uint8_t data) {
     // Transmit 2 bytes over SPI1
     HAL_SPI_Transmit(&hspi1, packet, 2, HAL_MAX_DELAY);
     
-    // Pull CS hig to latch data into MAX7219
+    // Pull CS high to latch data into MAX7219
     HAL_GPIO_WritePin(MAX7219_CS_GPIO_Port, MAX7219_CS_Pin, GPIO_PIN_SET);
 }
