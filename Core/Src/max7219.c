@@ -46,125 +46,132 @@ void MAX7219_Write(uint8_t address, uint8_t data) {
     HAL_GPIO_WritePin(MAX7219_CS_GPIO_Port, MAX7219_CS_Pin, GPIO_PIN_SET);
 }
 
-  const uint8_t number_zero[8] = {
-    0b01111110,
-    0b01111110,
-    0b01100110,
-    0b01100110,
-    0b01100110,
-    0b01100110,
-    0b01111110,
-    0b01111110,
-  };
+/* Display an 8x8 frame buffer (array of 8 bytes) */
+void MAX7219_DisplayBuffer(const uint8_t *buffer) {
+    for (uint8_t i = 0; i < 8; i++) {
+        MAX7219_Write(i + 1, buffer[i]);
+    }
+}
 
-  const uint8_t number_one[8] = {
-    0b00011000,
-    0b00111000,
-    0b01111000,
-    0b00011000,
-    0b00011000,
-    0b00011000,
-    0b01111110,
-    0b01111110
-  };
+const uint8_t number_zero[8] = {
+0b01111110,
+0b01111110,
+0b01100110,
+0b01100110,
+0b01100110,
+0b01100110,
+0b01111110,
+0b01111110,
+};
 
-  const uint8_t number_two[8] = {
-    0b01111110,
-    0b01111110,
-    0b00000110,
-    0b01111110,
-    0b01111110,
-    0b01100000,
-    0b01111110,
-    0b01111110
-  };
+const uint8_t number_one[8] = {
+0b00011000,
+0b00111000,
+0b01111000,
+0b00011000,
+0b00011000,
+0b00011000,
+0b01111110,
+0b01111110
+};
 
-  const uint8_t number_three[8] = {
-    0b01111110,
-    0b01111110,
-    0b00000110,
-    0b01111110,
-    0b01111110,
-    0b00000110,
-    0b01111110,
-    0b01111110
-  };
+const uint8_t number_two[8] = {
+0b01111110,
+0b01111110,
+0b00000110,
+0b01111110,
+0b01111110,
+0b01100000,
+0b01111110,
+0b01111110
+};
 
-  const uint8_t number_four[8] = {
-    0b01100110,
-    0b01100110,
-    0b01100110,
-    0b01111110,
-    0b01111110,
-    0b00000110,
-    0b00000110,
-    0b00000110
-  };
+const uint8_t number_three[8] = {
+0b01111110,
+0b01111110,
+0b00000110,
+0b01111110,
+0b01111110,
+0b00000110,
+0b01111110,
+0b01111110
+};
 
-  const uint8_t number_five[8] = {
-    0b01111110,
-    0b01111110,
-    0b01100000,
-    0b01111110,
-    0b01111110,
-    0b00000110,
-    0b01111110,
-    0b01111110
-  };
+const uint8_t number_four[8] = {
+0b01100110,
+0b01100110,
+0b01100110,
+0b01111110,
+0b01111110,
+0b00000110,
+0b00000110,
+0b00000110
+};
 
-  const uint8_t number_six[8] = {
-    0b01111110,
-    0b01111110,
-    0b01100000,
-    0b01111110,
-    0b01111110,
-    0b01100110,
-    0b01111110,
-    0b01111110
-  };
+const uint8_t number_five[8] = {
+0b01111110,
+0b01111110,
+0b01100000,
+0b01111110,
+0b01111110,
+0b00000110,
+0b01111110,
+0b01111110
+};
 
-  const uint8_t number_seven[8] = {
-    0b01111110,
-    0b01111110,
-    0b00000110,
-    0b00001100,
-    0b00011000,
-    0b00011000,
-    0b00011000,
-    0b00011000,
-  };
+const uint8_t number_six[8] = {
+0b01111110,
+0b01111110,
+0b01100000,
+0b01111110,
+0b01111110,
+0b01100110,
+0b01111110,
+0b01111110
+};
 
-  const uint8_t number_eight[8] = {
-    0b01111110,
-    0b01111110,
-    0b01100110,
-    0b01111110,
-    0b01111110,
-    0b01100110,
-    0b01111110,
-    0b01111110,
-  };
+const uint8_t number_seven[8] = {
+0b01111110,
+0b01111110,
+0b00000110,
+0b00001100,
+0b00011000,
+0b00011000,
+0b00011000,
+0b00011000,
+};
 
-  const uint8_t number_nine[8] = {
-    0b01111110,
-    0b01111110,
-    0b01100110,
-    0b01111110,
-    0b01111110,
-    0b00000110,
-    0b00000110,
-    0b00000110,
-  };
+const uint8_t number_eight[8] = {
+0b01111110,
+0b01111110,
+0b01100110,
+0b01111110,
+0b01111110,
+0b01100110,
+0b01111110,
+0b01111110,
+};
 
-  const uint8_t* number_patterns[10] = {
-    number_zero,
-    number_one,
-    number_two,
-    number_three,
-    number_four,
-    number_five,
-    number_six,
-    number_seven,
-    number_eight,
-    number_nine
-  };
+const uint8_t number_nine[8] = {
+0b01111110,
+0b01111110,
+0b01100110,
+0b01111110,
+0b01111110,
+0b00000110,
+0b00000110,
+0b00000110,
+};
+
+const uint8_t* number_patterns[10] = {
+number_zero,
+number_one,
+number_two,
+number_three,
+number_four,
+number_five,
+number_six,
+number_seven,
+number_eight,
+number_nine
+};

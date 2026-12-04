@@ -64,27 +64,6 @@ static void MX_SPI1_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-/* Send a 16-bit address/data pair over SPI */
-// void MAX7219_Write(uint8_t address, uint8_t data) {
-//     uint8_t packet[2] = {address, data};
-    
-//     // Pull CS low to begin frame
-//     HAL_GPIO_WritePin(MAX7219_CS_GPIO_Port, MAX7219_CS_Pin, GPIO_PIN_RESET);
-    
-//     // Transmit 2 bytes over SPI1
-//     HAL_SPI_Transmit(&hspi1, packet, 2, HAL_MAX_DELAY);
-    
-//     // Pull CS high to latch data into MAX7219
-//     HAL_GPIO_WritePin(MAX7219_CS_GPIO_Port, MAX7219_CS_Pin, GPIO_PIN_SET);
-// }
-
-/* Display an 8x8 frame buffer (array of 8 bytes) */
-void MAX7219_DisplayBuffer(const uint8_t *buffer) {
-    for (uint8_t i = 0; i < 8; i++) {
-        MAX7219_Write(i + 1, buffer[i]);
-    }
-}
-
 /* USER CODE END 0 */
 
 /**
