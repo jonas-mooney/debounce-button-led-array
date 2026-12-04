@@ -3,6 +3,9 @@
 
 #include <stdint.h>
 
+extern const uint8_t* number_patterns[10];
+
 void MAX7219_Write(uint8_t address, uint8_t data);
+void MAX7219_Init(void);
 
 #endif
