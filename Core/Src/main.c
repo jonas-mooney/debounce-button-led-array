@@ -20,6 +20,7 @@
 #include "main.h"
 #include "stm32l4xx_hal.h"
 #include "stm32l4xx_hal_gpio.h"
+#include <stdbool.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -103,6 +104,7 @@ int main(void)
   static ButtonState_t button_state = BUTTON_STATE_IDLE;
   static uint32_t debounce_start_tick = 0;
   int click_count = 0;
+  bool resetting = false;
 
   /* USER CODE END 2 */
 
@@ -140,7 +142,7 @@ int main(void)
                     // Confirmed valid press! Execute your action.
                     BSP_LED_Toggle(LED_GREEN);
                     // MAX7219_DisplayBuffer(number_two);
-                    click_count = click_count + 1;
+                    // click_count = click_count + 1;
                     
                     // Move to state where we wait for the user to let go
                     button_state = BUTTON_STATE_WAIT_RELEASE;
@@ -155,9 +157,14 @@ int main(void)
             // Wait until the button is released (GPIO_PIN_SET)
             if (HAL_GetTick() - debounce_start_tick >= 3000) {
               click_count = 0;
+              resetting = true;
             }
             if (HAL_GPIO_ReadPin(push_button_GPIO_Port, push_button_Pin) == GPIO_PIN_SET) {
-                button_state = BUTTON_STATE_IDLE;
+              if (!resetting) {
+                click_count = click_count + 1;
+                resetting = false;
+              }
+              button_state = BUTTON_STATE_IDLE;
             }
             break;
     }
