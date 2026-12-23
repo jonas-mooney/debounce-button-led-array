@@ -13,3 +13,5 @@ For my own notes, the following steps were used after generating the project in 
 ## ST Link debug note
 At one point, the board wasn't showing up in the devices list.
 I uninstalled and reinstalled the STM32CubeIDE for Visual Studio Code plugin and it fixed it.
+
+https://jimmyhmiller.com/fsm-maker/
